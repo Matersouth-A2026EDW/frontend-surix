@@ -1,16 +1,16 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, Suspense } from 'react'
 import { useRouter } from 'next/navigation'
-import { useAuth } from '@/hooks/useAuth'
+import { useAuthWithRedirect } from '@/hooks/useAuth'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 
-export default function LoginPage() {
+function LoginForm() {
     const router = useRouter()
-    const { login, loading, error } = useAuth()
+    const { login, loading, error } = useAuthWithRedirect()
     const [username, setUsername] = useState('')
     const [password, setPassword] = useState('')
 
@@ -72,5 +72,13 @@ export default function LoginPage() {
                 </CardContent>
             </Card>
         </main>
+    )
+}
+
+export default function LoginPage() {
+    return (
+        <Suspense>
+            <LoginForm />
+        </Suspense>
     )
 }
