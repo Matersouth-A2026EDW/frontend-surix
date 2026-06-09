@@ -26,6 +26,8 @@ type FormData = z.infer<typeof schema>
 
 export default function PerfilPage() {
     const usuario = useAuthStore(s => s.usuario)
+    //const setUsuario = useAuthStore(s => s.setUsuario)
+    const token = useAuthStore(s => s.token)
     const setUsuario = useAuthStore(s => s.setUsuario)
     const { handleLogout } = useAuth()
 
@@ -45,7 +47,8 @@ export default function PerfilPage() {
                 username: data.username,
                 password: data.password || undefined,
             })
-            setUsuario(actualizado)
+            //setUsuario(actualizado)
+            setUsuario(actualizado, token ?? '')
             toast.success('Perfil actualizado')
         } catch (err: any) {
             toast.error(err.message ?? 'Error al actualizar')
